@@ -1,0 +1,15 @@
+{
+  "name": "linkforge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dependency-free URL shortener with click analytics, rate limiting and token auth",
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

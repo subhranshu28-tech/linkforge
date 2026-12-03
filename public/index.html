@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LinkForge — short links & analytics</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><span class="mark">↗</span> LinkForge <span class="tagline">short links, clear analytics</span></div>
+      <a class="api-note" href="/api/health">API health ↗</a>
+    </header>
+
+    <main>
+      <div class="columns">
+        <section class="panel create-panel">
+          <h1>Create a link</h1>
+          <p class="muted">Paste a long URL. Add an alias or an expiry if you need one.</p>
+          <form id="create-form" class="form">
+            <label>Destination URL
+              <input name="url" type="url" required placeholder="https://example.com/a/very/long/path" autocomplete="off">
+            </label>
+            <div class="field-row">
+              <label>Custom alias <span class="hint">optional</span>
+                <input name="alias" placeholder="spring-launch" pattern="[A-Za-z0-9_-]{3,32}">
+              </label>
+              <label>Expires in <span class="hint">days, optional</span>
+                <input name="expiresInDays" type="number" min="1" max="365" placeholder="30">
+              </label>
+            </div>
+            <label>API token <span class="hint">only when API_TOKEN is set</span>
+              <input name="token" id="token" type="password" placeholder="Bearer token" autocomplete="off">
+            </label>
+            <div id="create-error" class="error" role="alert"></div>
+            <button type="submit">Create short link</button>
+          </form>
+          <div id="created" class="created" hidden></div>
+        </section>
+
+        <section class="panel stats-panel">
+          <div class="panel-head"><div><h2>Link analytics</h2><p class="muted">Select a link to inspect its clicks</p></div></div>
+          <div id="stats-content" class="stats-content"><p class="muted">No link selected yet.</p></div>
+        </section>
+      </div>
+
+      <section class="panel links-panel">
+        <div class="panel-head"><h2>All links</h2><button id="refresh" type="button" class="secondary">Refresh</button></div>
+        <div id="links" class="links"><p class="muted">Loading links…</p></div>
+      </section>
+    </main>
+    <footer>LinkForge · SQLite persistence · zero external dependencies</footer>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
